@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
-using SMBZModsMenu;
+using SMBZModEntries;
 using TinyJSON;
 using MelonLoader;
 
@@ -48,7 +48,7 @@ public class ModUpdateMonitor : MonoBehaviour
         if (mod.updateLocation == ModUpdateLocation.Gamebanana_Name)
         {
             if (mod.gamebananaCacheID == null)
-                mod.gamebananaCacheID = Melon<Core>.Instance.gamebananaCacheCategory.CreateEntry(mod.updateRepo, string.Empty);
+                mod.gamebananaCacheID = Melon<SMBZCoreMod>.Instance.gamebananaCacheCategory.CreateEntry(mod.updateRepo, string.Empty);
 
             if (mod.gamebananaCacheID.Value != string.Empty)
             {

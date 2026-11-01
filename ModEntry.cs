@@ -1,7 +1,7 @@
 ﻿using MelonLoader;
 using UnityEngine.Events;
 
-namespace SMBZModsMenu
+namespace SMBZModEntries
 {
     public enum ModUpdateLocation
     {
