@@ -105,13 +105,15 @@ public class SMBZCoreMod : MelonMod
             GameObject.Destroy(labelVersionObj.GetComponent<LocalizedText>());
             labelVersionObj.name = $"Label_Version";
 
+            GameObject labelUpdateObj = null;
+            TMPro.TextMeshProUGUI labelTextUpdate = null;
             if (mod.updateLocation != SMBZModEntries.ModUpdateLocation.None)
             {
-                GameObject labelUpdateObj = GameObject.Instantiate(dummyTabViewportContent.transform.Find("Label_Resolution").gameObject, modObj.transform);
+                labelUpdateObj = GameObject.Instantiate(dummyTabViewportContent.transform.Find("Label_Resolution").gameObject, modObj.transform);
                 GameObject.Destroy(labelUpdateObj.GetComponent<LocalizedText>());
                 labelUpdateObj.name = $"Label_Update";
 
-                TMPro.TextMeshProUGUI labelTextUpdate = labelUpdateObj.GetComponent<TMPro.TextMeshProUGUI>();
+                labelTextUpdate = labelUpdateObj.GetComponent<TMPro.TextMeshProUGUI>();
                 labelTextUpdate.fontSize = 26;
                 labelTextUpdate.enableWordWrapping = false;
 
@@ -149,6 +151,7 @@ public class SMBZCoreMod : MelonMod
                 {
                     LoggerInstance.Msg($"Reloading {mod.info.Name}...");
                     mod.reloadFunction();
+                    labelTextUpdate.text = "Mod reloaded!";
                 });
                 buttonText.text = "Reload";
             }
