@@ -1,11 +1,11 @@
-ï»¿# SMBZModsMenu
-A mod for SMBZ-G which adds a 'mods' menu tab in the Settings menu, allowing you to see all loaded DLL mods.
+»¿# SMCoreMod
+The 'core' mod for SMBZ-G, which adds a 'mods' menu tab in the Settings menu, allowing you to see all loaded DLL mods.
 
 Other mods can inject themselves into this list of mods and provide additional functionality such as:
 * Reloading the mod's assets (such as custom stages from StageLoader, custom characters from CharLoader, etc...)
 * Checking for available updates on GitHub or GameBanana
 
-To install, go to [Releases](http://github.com/headshot2017/smbzg-modsmenu/releases), extract to the root of SMBZ-G folder, where the .exe is
+To install, go to [Releases](http://github.com/headshot2017/smbzg-coremod/releases), extract to the root of SMBZ-G folder, where the .exe is
 
 ![image](screenshot.png)
 
@@ -16,7 +16,7 @@ This mod also has the ability to load mods in a specific order before vanilla ga
 ## How to use this in my mod?
 * Open your mod's project/solution in Visual Studio Community (NOT Visual Studio Code)
 * In the solution explorer, right click 'Dependencies' and click 'Add assembly reference'
-* Click 'Browse' and find 'SMBZModsMenu.dll' in the SMBZ-G Mods folder
+* Click 'Browse' and find 'SMBZCoreMod.dll' in the SMBZ-G Mods folder
 * Click OK
 * Go to Core.cs
 
@@ -28,7 +28,7 @@ public class Core : MelonMod
 {
     public override void OnLateInitializeMelon()
     {
-        SMBZModsMenu.Core.ModEntries.Add(new()
+        SMBZCoreMod.ModEntries.Add(new()
         {
             // MelonLoader info about the mod
             info = Info,
@@ -40,16 +40,16 @@ public class Core : MelonMod
             reloadFunction = LoadModAssets,
 
             // For update-checking, where to look for updates?
-            // SMBZModsMenu.ModUpdateLocation.GitHub
-            // SMBZModsMenu.ModUpdateLocation.Gamebanana_Name
-            // SMBZModsMenu.ModUpdateLocation.Gamebanana_ID
-            updateLocation = SMBZModsMenu.ModUpdateLocation.Gamebanana_Name,
+            // SMBZModEntries.ModUpdateLocation.GitHub
+            // SMBZModEntries.ModUpdateLocation.Gamebanana_Name
+            // SMBZModEntries.ModUpdateLocation.Gamebanana_ID
+            updateLocation = SMBZModEntries.ModUpdateLocation.Gamebanana_Name,
 
             // String that specifies the repository where to look for updates.
-            // if updateLocation is GitHub: "username/repository", e.g. "headshot2017/smbzg-modsmenu"
+            // if updateLocation is GitHub: "username/repository", e.g. "headshot2017/smbzg-coremod"
             // if updateLocation is Gamebanana_Name: The exact name of the submission in GameBanana.
             // if updateLocation is Gamebanana_ID: The ID of the submission in GameBanana. This ID is a number at the end of the address bar, e.g. gamebanana.com/mods/388538
-            updateRepo = "SMBZModsMenu"
+            updateRepo = "SMBZCoreMod"
 
 
             // IMPORTANT NOTE: If you add update-checking functionality, please make sure to
@@ -92,10 +92,10 @@ public class Core : MelonMod
     public override void OnLateInitializeMelon()
     {
         // If you want the mod to load before the game loads character skins:
-        SMBZModsMenu.Core.BeforeSkins.Add(() => ModLoaded);
+        SMBZCoreMod.BeforeSkins.Add(() => ModLoaded);
 
         // If you want the mod to load before the game enters the main menu:
-        SMBZModsMenu.Core.BeforeMainMenu.Add(() => ModLoaded);
+        SMBZCoreMod.BeforeMainMenu.Add(() => ModLoaded);
     }
 }
 ```
